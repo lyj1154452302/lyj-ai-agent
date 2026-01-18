@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: lyj-ai-agent
+  ai:
+    dashscope:
+      api-key: sk-377b08553ad44dfe8e196250ebd39fdc
+      chat:
+        model: qwen-plus
+        options:
+          temperature: 0.7
+          max-tokens: 2000
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+# springdoc-openapi ??????
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.lyjrepo.lyjaiagent.controller
+# knife4j???????????????
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
